@@ -30,4 +30,12 @@
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://swampcityrecs.com/press/</loc>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://swampcityrecs.com/press/fact-sheet</loc>
+    <changefreq>monthly</changefreq>
+  </url>
 </urlset>
