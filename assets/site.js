@@ -39,73 +39,8 @@
     })();
     } catch (e) {}
 
-    // Reveal sections on scroll
-    try {
-    (function () {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { if (e.isIntersecting) e.target.classList.add('in'); });
-      }, { threshold: 0.15 });
-      document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
-    })();
-    } catch (e) {}
-
-    // Featured reels: autoplay muted only while in view (saves bandwidth/CPU),
-    // and a per-clip sound toggle. Unmuting one clip mutes all the others.
-    try {
-    (function () {
-      var reels = [].slice.call(document.querySelectorAll('.reel'));
-      if (!reels.length) return;
-
-      function setButton(b, on) {
-        if (on) {
-          b.textContent = 'Sound on';
-          b.classList.add('on');
-          b.setAttribute('aria-label', 'Turn sound off');
-        } else {
-          b.textContent = 'Sound off';
-          b.classList.remove('on');
-          b.setAttribute('aria-label', 'Turn sound on');
-        }
-      }
-
-      reels.forEach(function (v) {
-        var b = v.parentNode.querySelector('.sound-toggle');
-        if (!b) return;
-        b.addEventListener('click', function () {
-          var enabling = v.muted;
-          if (enabling) {
-            // Mute every other reel and reset its button.
-            reels.forEach(function (other) {
-              if (other === v) return;
-              other.muted = true;
-              var ob = other.parentNode.querySelector('.sound-toggle');
-              if (ob) setButton(ob, false);
-            });
-            v.muted = false;
-            v.volume = 0.8;
-            v.play();
-          } else {
-            v.muted = true;
-          }
-          setButton(b, enabling);
-        });
-      });
-
-      // Play a clip only while it is on screen; pause it when it scrolls away.
-      var vio = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          var v = e.target;
-          if (e.isIntersecting) {
-            if (v.preload === 'none') v.preload = 'metadata';
-            v.play().catch(function () {});
-          } else {
-            v.pause();
-          }
-        });
-      }, { threshold: 0.4 });
-      reels.forEach(function (v) { vio.observe(v); });
-    })();
-    } catch (e) {}
+// Content stays visible and videos use native controls, including when scripts
+// are blocked or reduced motion is requested. Playback is always user-initiated.
 
 // Mobile nav menu: toggles the nav-links panel on small screens, where it is
 // otherwise unreachable now that the site has grown from one page to four.
@@ -121,7 +56,14 @@
   document.addEventListener('click', function (e) {
     if (p.classList.contains('open') && !p.contains(e.target) && e.target !== b) close();
   });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && p.classList.contains('open')) {
+      close();
+      b.focus();
+    }
+  });
   // Close after choosing a link, so the panel doesn't stay open on the next page.
   p.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', close); });
+  // Only collapse the fallback navigation after its controls are working.
+  b.closest('nav').classList.add('menu-ready');
 })();
