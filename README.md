@@ -6,6 +6,7 @@ Plain HTML/CSS/JS — no build step, no framework, no package.json.
 ## Pages
 - `index.html` — home
 - `electric-crust/` — Electric Crust: Galactic Pizza Delivery
+- `electric-crust/pitch/`: unlisted publisher pitch deck (noindex, not in the sitemap, not linked)
 - `projects/`, `projects/blood-moon/` — other projects
 - `press/` (+ `press/fact-sheet.html`) — press kit
 - `merch/` — merch entry point; links out to the external store at `shop.swampcityrecs.com`
