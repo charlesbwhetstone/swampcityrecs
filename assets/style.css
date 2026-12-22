@@ -229,6 +229,9 @@
       color: var(--ink-dim); font-size: 0.85rem;
     }
     footer .tm { margin-top: 10px; font-size: 0.78rem; opacity: 0.7; }
+    /* links inside body text; without this they fall back to the browser's dark blue */
+    p a:not([class]) { color: var(--cyan); }
+
     .foot-link {
       color: var(--ink-dim); text-decoration: none;
       text-transform: uppercase; letter-spacing: 2px; font-size: 0.8rem;
